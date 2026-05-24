@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Corner Katanè – Fastweb & Vodafone</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #E8001D;
+    --red-dark: #b8001a;
+    --red-glow: rgba(232,0,29,0.18);
+    --yellow: #FFD700;
+    --yellow-dark: #e6c200;
+    --yellow-glow: rgba(255,215,0,0.15);
+    --dark: #0e0c0c;
+    --card-bg: #181212;
+    --card-border: #2a1f1f;
+    --text: #f5f0ee;
+    --text-muted: #9e8e8e;
+    --wa: #25D366;
+    --wa-dark: #128C7E;
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3 { font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.4px; }
+
+  /* ── HEADER ── */
+  header {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(14,12,12,0.94);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--card-border);
+    padding: 0 20px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 62px;
+  }
+
+  .brand { display: flex; flex-direction: column; line-height: 1.15; }
+  .brand-name {
+    font-weight: 800; font-size: 15px;
+    background: linear-gradient(90deg, var(--red), var(--yellow));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .brand-sub { font-size: 10px; color: var(--text-muted); font-weight: 500; }
+
+  nav { display: flex; gap: 4px; align-items: center; }
+  nav a {
+    text-decoration: none; color: var(--text-muted); font-size: 13px; font-weight: 500;
+    padding: 6px 10px; border-radius: 8px; transition: color 0.2s, background 0.2s;
+  }
+  nav a:hover { color: var(--text); background: var(--card-bg); }
+
+  .btn-wa-header {
+    background: var(--wa); color: #fff;
+    font-weight: 700; font-size: 13px;
+    border: none; border-radius: 8px; padding: 8px 14px;
+    cursor: pointer; text-decoration: none;
+    display: flex; align-items: center; gap: 6px;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-wa-header:hover { background: var(--wa-dark); transform: scale(1.03); }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 64px 20px 52px;
+    max-width: 700px; margin: 0 auto; text-align: center; position: relative;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -30px; left: 50%; transform: translateX(-50%);
+    width: 560px; height: 480px;
+    background: radial-gradient(ellipse at center, rgba(232,0,29,0.1) 0%, rgba(255,215,0,0.05) 45%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(232,0,29,0.1); border: 1px solid rgba(232,0,29,0.3);
+    color: var(--red); font-size: 12px; font-weight: 600;
+    padding: 5px 14px; border-radius: 100px; margin-bottom: 26px; letter-spacing: 0.3px;
+  }
+
+  .hero h1 {
+    font-size: clamp(32px, 7.5vw, 54px);
+    font-weight: 800; line-height: 1.08;
+    color: #fff; margin-bottom: 18px;
+  }
+  .hero h1 .accent { color: var(--yellow); }
+  .hero h1 .accent-red { color: var(--red); }
+
+  .hero > p {
+    color: var(--text-muted); font-size: 17px; font-weight: 400;
+    max-width: 500px; margin: 0 auto 30px; line-height: 1.75;
+  }
+
+  .checkpoints {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    justify-content: center; margin-bottom: 36px;
+  }
+  .check {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--card-bg); border: 1px solid var(--card-border);
+    border-radius: 100px; padding: 7px 16px;
+    font-size: 13.5px; font-weight: 500; color: var(--text);
+  }
+  .check-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--yellow); flex-shrink: 0; }
+
+  .hero-btns { display: flex; flex-direction: column; gap: 12px; align-items: center; }
+
+  .btn-primary {
+    background: var(--red); color: #fff;
+    font-weight: 700; font-size: 16px;
+    border: none; border-radius: var(--radius-sm); padding: 16px 32px;
+    cursor: pointer; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 9px;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 0 32px var(--red-glow);
+    width: 100%; max-width: 360px; justify-content: center;
+  }
+  .btn-primary:hover { background: var(--red-dark); transform: translateY(-2px); box-shadow: 0 0 44px rgba(232,0,29,0.3); }
+
+  .btn-secondary {
+    color: var(--text); font-weight: 600; font-size: 14px;
+    border: 1px solid var(--card-border); border-radius: var(--radius-sm);
+    padding: 13px 24px; cursor: pointer; text-decoration: none;
+    background: var(--card-bg);
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: border-color 0.2s, background 0.2s;
+    width: 100%; max-width: 360px; justify-content: center;
+  }
+  .btn-secondary:hover { border-color: var(--yellow); background: rgba(255,215,0,0.05); }
+
+  .hero-note { margin-top: 20px; font-size: 11.5px; color: var(--text-muted); }
+
+  /* ── SECTIONS ── */
+  section { padding: 64px 20px; }
+
+  .section-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 2.5px;
+    text-transform: uppercase; color: var(--yellow);
+    margin-bottom: 10px; display: block;
+  }
+  .section-title {
+    font-size: clamp(24px, 5vw, 36px); font-weight: 800;
+    color: #fff; line-height: 1.15; margin-bottom: 40px;
+  }
+
+  /* ── STEPS ── */
+  .steps-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+    max-width: 640px; margin: 0 auto;
+  }
+  .step-card {
+    background: var(--card-bg); border: 1px solid var(--card-border);
+    border-radius: var(--radius); padding: 26px 22px;
+    transition: border-color 0.2s;
+  }
+  .step-card:hover { border-color: rgba(255,215,0,0.35); }
+  .step-num {
+    font-size: 38px; font-weight: 800; line-height: 1;
+    color: rgba(255,215,0,0.15); margin-bottom: 10px;
+  }
+  .step-card h4 { font-size: 14.5px; font-weight: 700; color: #fff; margin-bottom: 5px; line-height: 1.3; }
+  .step-card p { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
+  .step-card a { color: var(--yellow); text-decoration: underline; font-weight: 600; }
+
+  /* ── OFFERS ── */
+  .tab-bar { display: flex; gap: 8px; margin-bottom: 32px; flex-wrap: wrap; }
+  .tab-btn {
+    font-weight: 700; font-size: 14px; padding: 10px 22px;
+    border-radius: 100px; border: 1px solid var(--card-border);
+    background: transparent; color: var(--text-muted); cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tab-btn.active { background: var(--red); color: #fff; border-color: var(--red); }
+
+  .offers-grid { display: grid; grid-template-columns: 1fr; gap: 16px; max-width: 680px; margin: 0 auto; }
+
+  .offer-card {
+    background: var(--card-bg); border: 1px solid var(--card-border);
+    border-radius: var(--radius); padding: 30px 26px;
+    transition: border-color 0.25s, transform 0.2s; position: relative; overflow: hidden;
+  }
+  .offer-card::after {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    opacity: 0; transition: opacity 0.2s;
+  }
+  .offer-card.fastweb-card::after { background: linear-gradient(90deg, var(--red), var(--yellow)); }
+  .offer-card.vodafone-card::after { background: var(--red); }
+  .offer-card:hover { transform: translateY(-3px); }
+  .offer-card.fastweb-card:hover { border-color: rgba(255,215,0,0.4); }
+  .offer-card.fastweb-card:hover::after { opacity: 1; }
+  .offer-card.vodafone-card:hover { border-color: rgba(232,0,29,0.4); }
+  .offer-card.vodafone-card:hover::after { opacity: 1; }
+  .offer-card.featured { border-color: rgba(255,215,0,0.25); }
+
+  .offer-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase;
+    padding: 4px 11px; border-radius: 100px; margin-bottom: 14px;
+  }
+  .badge-fastweb { background: rgba(255,215,0,0.12); color: var(--yellow); border: 1px solid rgba(255,215,0,0.3); }
+  .badge-vodafone { background: rgba(232,0,29,0.12); color: #ff5555; border: 1px solid rgba(232,0,29,0.3); }
+
+  .offer-card h3 { font-size: 19px; font-weight: 800; color: #fff; margin-bottom: 18px; }
+
+  .features-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 26px; }
+  .features-list li {
+    display: flex; align-items: flex-start; gap: 11px;
+    font-size: 14px; color: var(--text-muted); line-height: 1.5; font-weight: 400;
+  }
+  .features-list li .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--yellow); flex-shrink: 0; margin-top: 7px; }
+  .features-list li .dot-red { background: var(--red); }
+
+  .btn-offer {
+    width: 100%; background: transparent;
+    font-weight: 700; font-size: 14px;
+    border-radius: var(--radius-sm); padding: 13px;
+    cursor: pointer; text-decoration: none;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    transition: background 0.2s, color 0.2s;
+  }
+  .btn-offer.fastweb { border: 1px solid var(--yellow); color: var(--yellow); }
+  .btn-offer.fastweb:hover { background: var(--yellow); color: #000; }
+  .btn-offer.vodafone { border: 1px solid var(--red); color: var(--red); }
+  .btn-offer.vodafone:hover { background: var(--red); color: #fff; }
+
+  /* ── REVIEWS ── */
+  .reviews-grid { display: flex; flex-direction: column; gap: 14px; max-width: 640px; margin: 0 auto; }
+  .review-card {
+    background: var(--card-bg); border: 1px solid var(--card-border);
+    border-radius: var(--radius); padding: 24px 22px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .stars { color: var(--yellow); font-size: 15px; letter-spacing: 3px; }
+  .review-text {
+    font-family: 'Lora', serif; font-style: italic;
+    font-size: 15px; color: var(--text); line-height: 1.7;
+  }
+  .review-author { font-size: 12px; color: var(--text-muted); font-weight: 600; letter-spacing: 0.3px; }
+
+  /* ── FAQ ── */
+  .faq-list { max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+  .faq-item { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: var(--radius-sm); overflow: hidden; }
+  .faq-q {
+    width: 100%; background: none; border: none; color: var(--text);
+    font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14.5px; font-weight: 600;
+    padding: 18px 20px; display: flex; justify-content: space-between; align-items: center;
+    cursor: pointer; text-align: left; gap: 12px;
+  }
+  .faq-q .arrow { color: var(--yellow); flex-shrink: 0; font-size: 20px; transition: transform 0.2s; }
+  .faq-a {
+    max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s;
+    font-size: 14px; color: var(--text-muted); padding: 0 20px; line-height: 1.75; font-weight: 400;
+  }
+  .faq-item.open .faq-a { max-height: 200px; padding: 0 20px 18px; }
+  .faq-item.open .arrow { transform: rotate(45deg); }
+
+  /* ── CTA ── */
+  .cta-section { text-align: center; padding: 60px 20px; max-width: 640px; margin: 0 auto; }
+  .cta-box {
+    background: linear-gradient(135deg, rgba(232,0,29,0.08) 0%, rgba(255,215,0,0.05) 100%);
+    border: 1px solid rgba(232,0,29,0.2);
+    border-radius: 24px; padding: 52px 28px; position: relative; overflow: hidden;
+  }
+  .cta-box::before {
+    content: ''; position: absolute; bottom: -60px; right: -60px;
+    width: 220px; height: 220px;
+    background: radial-gradient(circle, rgba(255,215,0,0.08), transparent 70%);
+    pointer-events: none;
+  }
+  .cta-box h2 { font-size: clamp(22px, 5vw, 33px); font-weight: 800; color: #fff; margin-bottom: 12px; }
+  .cta-box p { color: var(--text-muted); font-size: 15.5px; margin-bottom: 30px; line-height: 1.7; font-weight: 400; }
+
+  .btn-wa-big {
+    background: var(--wa); color: #fff;
+    font-weight: 800; font-size: 17px;
+    border: none; border-radius: var(--radius-sm); padding: 18px 36px;
+    cursor: pointer; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 10px;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 0 32px rgba(37,211,102,0.28);
+    width: 100%; max-width: 340px; justify-content: center;
+  }
+  .btn-wa-big:hover { background: var(--wa-dark); transform: scale(1.03); box-shadow: 0 0 44px rgba(37,211,102,0.38); }
+
+  /* ── FOOTER ── */
+  footer { border-top: 1px solid var(--card-border); padding: 36px 20px; text-align: center; }
+  .footer-brand {
+    font-weight: 800; font-size: 16px;
+    background: linear-gradient(90deg, var(--red), var(--yellow));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    margin-bottom: 10px;
+  }
+  .footer-info { font-size: 13.5px; color: var(--text-muted); line-height: 1.9; margin-bottom: 16px; font-weight: 400; }
+  .footer-info a { color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+  .footer-info a:hover { color: var(--yellow); }
+  .footer-disclaimer { font-size: 11.5px; color: #4a3535; max-width: 440px; margin: 0 auto; line-height: 1.65; }
+
+  /* ── FLOATING WA ── */
+  .wa-float {
+    position: fixed; bottom: 22px; right: 20px; z-index: 200;
+    background: var(--wa); color: #fff; width: 60px; height: 60px;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    text-decoration: none; box-shadow: 0 4px 24px rgba(37,211,102,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+    animation: wapulse 3s ease-in-out infinite;
+  }
+  .wa-float:hover { transform: scale(1.1); box-shadow: 0 6px 32px rgba(37,211,102,0.55); }
+  @keyframes wapulse {
+    0%, 100% { box-shadow: 0 4px 24px rgba(37,211,102,0.4), 0 0 0 0 rgba(37,211,102,0.4); }
+    50% { box-shadow: 0 4px 24px rgba(37,211,102,0.4), 0 0 0 12px rgba(37,211,102,0); }
+  }
+
+  /* ── UTILS ── */
+  .divider { height: 1px; background: var(--card-border); max-width: 640px; margin: 0 auto; }
+  .hidden { display: none !important; }
+
+  /* ── HAMBURGER ── */
+  .hamburger {
+    display: none;
+    flex-direction: column; justify-content: center; gap: 5px;
+    width: 36px; height: 36px; cursor: pointer;
+    background: none; border: none; padding: 4px;
+  }
+  .hamburger span { display: block; height: 2px; background: var(--text); border-radius: 2px; transition: all 0.25s; }
+  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .dropdown-nav {
+    display: none;
+    position: absolute; top: 62px; left: 0; right: 0;
+    background: rgba(14,12,12,0.98); backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--card-border);
+    padding: 8px 0 12px; z-index: 99;
+  }
+  .dropdown-nav.open { display: block; }
+  .dropdown-nav a {
+    display: block; text-decoration: none;
+    color: var(--text); font-size: 15px; font-weight: 600;
+    padding: 14px 24px; border-bottom: 1px solid var(--card-border);
+    transition: color 0.2s, background 0.2s;
+  }
+  .dropdown-nav a:last-child { border-bottom: none; }
+  .dropdown-nav a:hover { color: var(--yellow); background: rgba(255,215,0,0.04); }
+
+  /* offset for sticky header */
+  #offerte, #recensioni, #contatti, #come-funziona, #faq {
+    scroll-margin-top: 68px;
+  }
+
+  @media (max-width: 600px) {
+    .steps-grid { grid-template-columns: 1fr; }
+    nav { display: none; }
+    .hamburger { display: flex; }
+  }
+  @media (min-width: 601px) {
+    .dropdown-nav { display: none !important; }
+  }
+  @media (min-width: 480px) {
+    .hero-btns { flex-direction: row; justify-content: center; }
+    .btn-primary, .btn-secondary { width: auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- WA ICON SVG reusable -->
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="wa-icon" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </symbol>
+</svg>
+
+<!-- HEADER -->
+<header>
+  <div class="brand">
+    <span class="brand-name">Corner Katanè</span>
+    <span class="brand-sub">Consulente Fastweb & Vodafone</span>
+  </div>
+  <nav>
+    <a href="#offerte">Offerte</a>
+    <a href="#recensioni">Recensioni</a>
+    <a href="#contatti">Contatti</a>
+  </nav>
+  <div style="display:flex;align-items:center;gap:10px;">
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <a href="https://wa.me/393773698410" class="btn-wa-header" target="_blank" rel="noopener">
+      <svg width="15" height="15"><use href="#wa-icon"/></svg>
+      WhatsApp
+    </a>
+  </div>
+</header>
+<nav class="dropdown-nav" id="dropdown-nav">
+  <a href="#offerte" onclick="closeMenu()">Offerte</a>
+  <a href="#recensioni" onclick="closeMenu()">Recensioni</a>
+  <a href="#contatti" onclick="closeMenu()">Contatti</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="badge">Consulente ufficiale Fastweb &amp; Vodafone</div>
+  <h1>Fibra di casa attiva<br><span class="accent">in pochi minuti</span></h1>
+  <p>Ti aiuto a scegliere l'offerta <strong>Fastweb</strong> o <strong>Vodafone</strong> più adatta alla tua zona — senza costi di consulenza.</p>
+
+  <div class="checkpoints">
+    <div class="check"><span class="check-dot"></span>Verifica copertura gratuita</div>
+    <div class="check"><span class="check-dot"></span>Attivazione veloce online</div>
+    <div class="check"><span class="check-dot"></span>Assistenza via WhatsApp</div>
+    <div class="check"><span class="check-dot"></span>Nessun costo di consulenza</div>
+  </div>
+
+  <div class="hero-btns">
+    <a href="https://wa.me/393773698410?text=Ciao,%20vorrei%20verificare%20la%20copertura" class="btn-primary" target="_blank" rel="noopener">
+      <svg width="18" height="18"><use href="#wa-icon"/></svg>
+      Verifica copertura ora
+    </a>
+    <a href="https://wa.me/393773698410" class="btn-secondary" target="_blank" rel="noopener">
+      Richiedi informazioni →
+    </a>
+  </div>
+  <p class="hero-note">Le offerte possono variare in base alla copertura e al periodo.</p>
+</div>
+
+<!-- COME FUNZIONA -->
+<section id="come-funziona">
+  <div style="max-width:640px;margin:0 auto;">
+    <span class="section-label">Come funziona</span>
+    <h2 class="section-title">4 passi e sei connesso</h2>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <h4><a href="https://wa.me/393773698410" target="_blank" rel="noopener">Scrivimi su WhatsApp</a></h4>
+        <p>Contattami direttamente, rispondo subito.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <h4>Verifichiamo la copertura</h4>
+        <p>Controllo la disponibilità nella tua zona gratuitamente.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <h4>Ti consiglio l'offerta migliore</h4>
+        <p>Fastweb o Vodafone: scelgo quella adatta a te.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">04</div>
+        <h4>Attiviamo tutto online</h4>
+        <p>Attivazione assistita, senza pensieri.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- OFFERTE -->
+<section id="offerte">
+  <div style="max-width:680px;margin:0 auto;">
+    <span class="section-label">Le nostre offerte</span>
+    <h2 class="section-title">Casa o Business,<br>hai la soluzione giusta</h2>
+
+    <div class="tab-bar" style="flex-wrap:wrap;">
+      <button class="tab-btn active" onclick="showTab('casa')">🏠 Casa</button>
+      <button class="tab-btn" onclick="showTab('business')">💼 Business</button>
+      <button class="tab-btn" onclick="showTab('mobile')">📱 Mobile</button>
+      <button class="tab-btn" onclick="showTab('mobilebiz')">📱 Mobile Business</button>
+      <button class="tab-btn" onclick="showTab('luceg')">⚡ Luce &amp; Gas</button>
+    </div>
+
+    <!-- CASA -->
+    <div id="tab-casa" class="offers-grid">
+
+      <div class="offer-card fastweb-card">
+        <span class="offer-badge badge-fastweb">⚡ Fastweb</span>
+        <h3>Fastweb Casa Pro</h3>
+        <ul class="features-list">
+          <li><span class="dot"></span>Internet illimitato alla massima velocità disponibile</li>
+          <li><span class="dot"></span>Chiamate illimitate verso fissi e mobili nazionali</li>
+          <li><span class="dot"></span>Zero vincoli, nessun costo di attivazione</li>
+          <li><span class="dot"></span>Assicurazione casa inclusa gratuitamente</li>
+          <li><span class="dot"></span>Modem nuovo WiFi 7 in comodato d'uso gratuito</li>
+        </ul>
+        <a href="https://wa.me/393773698410?text=Ciao,%20voglio%20attivare%20Fastweb%20Casa%20Pro" class="btn-offer fastweb" target="_blank" rel="noopener">Attiva Fastweb Casa Pro →</a>
+      </div>
+
+      <div class="offer-card vodafone-card">
+        <span class="offer-badge badge-vodafone">🔴 Vodafone</span>
+        <h3>Vodafone Casa Pro</h3>
+        <ul class="features-list">
+          <li><span class="dot dot-red"></span>Internet illimitato alla massima velocità disponibile</li>
+          <li><span class="dot dot-red"></span>Chiamate illimitate verso fissi e mobili nazionali</li>
+          <li><span class="dot dot-red"></span>Zero vincoli, nessun costo di attivazione</li>
+          <li><span class="dot dot-red"></span>Assicurazione casa inclusa gratuitamente</li>
+          <li><span class="dot dot-red"></span>Modem WiFi 7 in comodato d'uso gratuito</li>
+          <li><span class="dot dot-red"></span>SIM dati inclusa gratuitamente</li>
+        </ul>
+        <a href="https://wa.me/393773698410?text=Ciao,%20voglio%20attivare%20Vodafone%20Casa%20Pro" class="btn-offer vodafone" target="_blank" rel="noopener">Attiva Vodafone Casa Pro →</a>
+      </div>
+
+      <div class="offer-card fastweb-card featured">
+        <span class="offer-badge badge-fastweb">⚡ Fastweb — ULTRA ⭐</span>
+        <h3>Fastweb Casa Ultra</h3>
+        <ul class="features-list">
+          <li><span class="dot"></span>Internet illimitato alla massima velocità disponibile</li>
+          <li><span class="dot"></span>Chiamate illimitate verso fissi e mobili nazionali</li>
+          <li><span class="dot"></span>Zero vincoli, nessun costo di attivazione</li>
+          <li><span class="dot"></span>Assicurazione casa + animale domestico incluse</li>
+          <li><span class="dot"></span>Modem WiFi 7 + fino a 2 ripetitori WiFi 7 inclusi</li>
+          <li><span class="dot"></span>Fastweb Protect (antivirus + rimborso fino a €1.000)</li>
+          <li><span class="dot"></span>Fastweb Club (viaggi, cinema, fitness, shopping)</li>
+        </ul>
+        <a href="https://wa.me/393773698410?text=Ciao,%20voglio%20attivare%20Fastweb%20Casa%20Ultra" class="btn-offer fastweb" target="_blank" rel="noopener">Attiva Fastweb Casa Ultra →</a>
+      </div>
+
+      <div class="offer-card vodafone-card featured">
+        <span class="offer-badge badge-vodafone">🔴 Vodafone — ULTRA ⭐</span>
+        <h3>Vodafone Casa Ultra</h3>
+        <ul class="features-list">
+          <li><span class="dot dot-red"></span>Internet illimitato alla massima velocità disponibile</li>
+          <li><span class="dot dot-red"></span>Chiamate illimitate verso fissi e mobili nazionali</li>
+          <li><span class="dot dot-red"></span>Zero vincoli, nessun costo di attivazione</li>
+          <li><span class="dot dot-red"></span>Assicurazione casa + animale domestico incluse</li>
+          <li><span class="dot dot-red"></span>Modem WiFi 7 + fino a 2 ripetitori WiFi 7 inclusi</li>
+          <li><span class="dot dot-red"></span>Rete Sicura (antivirus per tutta la famiglia)</li>
+          <li><span class="dot dot-red"></span>Vodafone Club + SIM dati inclusa gratuitamente</li>
+        </ul>
+        <a href="https://wa.me/393773698410?text=Ciao,%20voglio%20attivare%20Vodafone%20Casa%20Ultra" class="btn-offer vodafone" target="_blank" rel="noopener">Attiva Vodafone Casa Ultra →</a>
+      </div>
+    </div>
+
+    <!-- BUSINESS -->
+    <div id="tab-business" class="offers-grid hidden">
+      <div class="offer-card fastweb-card">
+        <span class="offer-badge badge-fastweb">⚡ Fastweb Business</span>
+        <h3>Fastweb Business</h3>
+        <ul class="features-list">
+          <li><span class="dot"></span>Internet illimitato alla massima velocità disponibile</li>
+          <li><span class="dot"></span>Chiamate illimitate verso fissi e mobili nazionali</li>
+          <li><span class="dot"></span>Nessun costo di attivazione</li>
+          <li><span class="dot"></span>Assistenza dedicata locali commerciali</li>
+          <li><span class="dot"></span>Modem WiFi 7 in comodato d'uso gratuito</li>
+        </ul>
+        <a href="https://wa.me/393773698410?text=Ciao,%20voglio%20attivare%20Fastweb%20Business" class="btn-offer fastweb" target="_blank" rel="noopener">Attiva Fastweb Business →</a>
+      </div>
+
+      <div class="offer-card fastweb-card featured">
+        <span class="offer-badge badge-fastweb">⚡ Fastweb Business Plus ⭐</span>
+        <h3>Fastweb Business Plus</h3>
+        <ul class="features-list">
+          <li><span class="dot"></span>Internet illimitato alla massima velocità disponibile</li>
+          <li><span class="dot"></span>Chiamate illimitate nazionali e internazionali</li>
+          <li><span class="dot"></span>Nessun costo di attivazione + IP pubblico incluso</li>
+          <li><span class="dot"></span>Assistenza locali commerciali inclusa</li>
+          <li><span class="dot"></span>Modem WiFi 7 + fino a 2 ripetitori WiFi 7 inclusi</li>
+          <li><span class="dot"></span>Fastweb Protect (rimborso fino a €10.000)</li>
+          <li><span class="dot"></span>4 corsi di formazione professionale inclusi</li>
+        </ul>
+        <a href="https://wa.me/393773698410?text=Ciao,%20voglio%20attivare%20Fastweb%20Business%20Plus" class="btn-offer fastweb" target="_blank" rel="noopener">Attiva Business Plus →</a>
+      </div>
+    </div>
+
+    <!-- MOBILE -->
+    <div id="tab-mobile" class="offers-grid hidden">
+
+      <div class="offer-card fastweb-card">
+        <span class="offer-badge badge-fastweb">⚡ Fastweb Mobile</span>
+        <h3>Fastweb Mobile Start</h3>
+        <ul class="features-list">
+          <li><span class="dot"></span>150 GB in 5G</li>
+          <li><span class="dot"></span>Minuti illimitati verso fissi e mobili nazionali</li>
+          <li><span class="dot"></span>200 SMS</li>
+          <li><span class="dot"></span>32 GB in UE, UK, Svizzera e Ucraina</li>
+          <li><span class="dot"></span>WiFi-Calling incluso gratuitamente</li>
+        </ul>
+        <a href="https://wa.me/393773698410?text=Ciao,%20voglio%20attivare%20Fastweb%20Mobile%20Start" class="btn-offer fastweb" target="_blank" rel="noopener">Attiva Fastweb Mobile Start →</a>
+      </div>
+
+      <div class="offer-card vodafone-card">
+        <span class="offer-badge badge-vodafone">🔴 Vodafone Mobile</span>
+        <h3>Vodafone Mobile Start</h3>
+        <ul class="features-list">
+          <li><span class="dot dot-red"></span>150 GB in 5G</li>
+          <li><span class="dot dot-red"></span>Minuti illimitati verso fissi e mobili nazionali</li>
+          <li><span class="dot dot-red"></span>200 SMS</li>
+          <li><span class="dot dot-red"></span>32 GB in UE, UK, Svizzera e Ucraina</li>
+          <li><span class="dot dot-red"></span>WiFi-Calling incluso gratuitamente</li>
+        </ul>
+        <a href="https://wa.me/393773698410?text=Ciao,%20voglio%20attivare%20Vodafone%20Mobile%20Start" class="btn-offer vodafone" target="_blank" rel="noopener">Attiva Vodafone Mobile Start →</a>
+      </div>
+
+      <div class="offer-card fastweb-card">
+        <span class="offer-badge badge-fastweb">⚡ Fastweb Mobile</span>
+        <h3>Fastweb Mobile Pro</h3>
+        <ul class="features-list">
+          <li><span class="dot"></span>Giga illimitati in 5G</li>
+          <li><span class="dot"></span>Minuti illimitati verso fissi e mobili nazionali</li>
+          <li><span class="dot"></span>200 SMS</li>
+          <li><span class="dot"></span>45 GB in UE, UK, Svizzera e Ucraina</li>
+          <li><span class="dot"></span>WiFi-Calling incluso gratuitamente</li>
+        </ul>
+        <a href="https://wa.me/393773698410?text=Ciao,%20voglio%20attivare%20Fastweb%20Mobile%20Pro" class="btn-offer fastweb" target="_blank" rel="noopener">Attiva Fastweb Mobile Pro →</a>
+      </div>
+
+      <div class="offer-card vodafone-card">
+        <span class="offer-badge badge-vodafone">🔴 Vodafone Mobile</span>
+        <h3>Vodafone Mobile Pro</h3>
+        <ul class="features-list">
+          <li><span class="dot dot-red"></span>Giga illimitati in 5G</li>
+          <li><span class="dot dot-red"></span>Minuti illimitati verso fissi e mobili nazionali</li>
+          <li><span class="dot dot-red"></span>200 SMS</li>
+          <li><span class="dot dot-red"></span>45 GB in UE, UK, Svizzera e Ucraina</li>
+          <li><span class="dot dot-red"></span>WiFi-Calling incluso gratuitamente</li>
+        </ul>
+        <a href="https://wa.me/393773698410?text=Ciao,%20voglio%20attivare%20Vodafone%20Mobile%20Pro" class="btn-offer vodafone" target="_blank" rel="noopener">Attiva Vodafone Mobile Pro →</a>
+      </div>
+
+      <div class="offer-card fastweb-card featured">
+        <span class="offer-badge badge-fastweb">⚡ Fastweb — ULTRA ⭐</span>
+        <h3>Fastweb Mobile Ultra</h3>
+        <ul class="features-list">
+          <li><span class="dot"></span>Giga illimitati in 5G</li>
+          <li><span class="dot"></span>Minuti illimitati verso fissi e mobili nazionali</li>
+          <li><span class="dot"></span>200 SMS</li>
+          <li><span class="dot"></span>Giga illimitati in UE, UK, Svizzera e Ucraina</li>
+          <li><span class="dot"></span>WiFi-Calling incluso gratuitamente</li>
+        </ul>
+        <a href="https://wa.me/393773698410?text=Ciao,%20voglio%20attivare%20Fastweb%20Mobile%20Ultra" class="btn-offer fastweb" target="_blank" rel="noopener">Attiva Fastweb Mobile Ultra →</a>
+      </div>
+
+      <div class="offer-card vodafone-card featured">
+        <span class="offer-badge badge-vodafone">🔴 Vodafone — ULTRA ⭐</span>
+        <h3>Vodafone Mobile Ultra</h3>
+        <ul class="features-list">
+          <li><span class="dot dot-red"></span>Giga illimitati in 5G</li>
+          <li><span class="dot dot-red"></span>Minuti illimitati verso fissi e mobili nazionali</li>
+          <li><span class="dot dot-red"></span>200 SMS</li>
+          <li><span class="dot dot-red"></span>Giga illimitati in UE, UK, Svizzera e Ucraina</li>
+          <li><span class="dot dot-red"></span>WiFi-Calling incluso gratuitamente</li>
+        </ul>
+        <a href="https://wa.me/393773698410?text=Ciao,%20voglio%20attivare%20Vodafone%20Mobile%20Ultra" class="btn-offer vodafone" target="_blank" rel="noopener">Attiva Vodafone Mobile Ultra →</a>
+      </div>
+
+
+    </div>
+
+    <!-- MOBILE BUSINESS -->
+    <div id="tab-mobilebiz" class="offers-grid hidden">
+
+      <div class="offer-card fastweb-card">
+        <span class="offer-badge badge-fastweb">⚡ Fastweb Business Mobile</span>
+        <h3>Fastweb Mobile Business</h3>
+        <ul class="features-list">
+          <li><span class="dot"></span>150 GB in 5G</li>
+          <li><span class="dot"></span>Minuti illimitati verso fissi e mobili nazionali</li>
+          <li><span class="dot"></span>300 SMS</li>
+          <li><span class="dot"></span>32 GB in UE, UK, Svizzera e Ucraina</li>
+          <li><span class="dot"></span>WiFi-Calling incluso gratuitamente</li>
+        </ul>
+        <a href="https://wa.me/393773698410?text=Ciao,%20voglio%20attivare%20Fastweb%20Mobile%20Business" class="btn-offer fastweb" target="_blank" rel="noopener">Attiva Fastweb Mobile Business →</a>
+      </div>
+
+      <div class="offer-card fastweb-card">
+        <span class="offer-badge badge-fastweb">⚡ Fastweb Business Mobile</span>
+        <h3>Fastweb Mobile Business Freedom</h3>
+        <ul class="features-list">
+          <li><span class="dot"></span>200 GB in 5G</li>
+          <li><span class="dot"></span>Minuti illimitati verso fissi e mobili nazionali</li>
+          <li><span class="dot"></span>500 SMS</li>
+          <li><span class="dot"></span>43 GB in UE, UK, Svizzera e Ucraina</li>
+          <li><span class="dot"></span>WiFi-Calling incluso gratuitamente</li>
+        </ul>
+        <a href="https://wa.me/393773698410?text=Ciao,%20voglio%20attivare%20Fastweb%20Mobile%20Business%20Freedom" class="btn-offer fastweb" target="_blank" rel="noopener">Attiva Fastweb Mobile Business Freedom →</a>
+      </div>
+
+      <div class="offer-card fastweb-card featured">
+        <span class="offer-badge badge-fastweb">⚡ Fastweb Business Mobile ⭐</span>
+        <h3>Fastweb Mobile Business Unlimited</h3>
+        <ul class="features-list">
+          <li><span class="dot"></span>Giga illimitati in 5G</li>
+          <li><span class="dot"></span>Minuti illimitati verso fissi e mobili nazionali</li>
+          <li><span class="dot"></span>1000 SMS</li>
+          <li><span class="dot"></span>Giga illimitati in UE, UK, Svizzera e Ucraina</li>
+          <li><span class="dot"></span>WiFi-Calling incluso gratuitamente</li>
+          <li><span class="dot"></span>Fastweb Protect incluso gratuitamente</li>
+        </ul>
+        <a href="https://wa.me/393773698410?text=Ciao,%20voglio%20attivare%20Fastweb%20Mobile%20Business%20Unlimited" class="btn-offer fastweb" target="_blank" rel="noopener">Attiva Fastweb Mobile Business Unlimited →</a>
+      </div>
+
+    </div>
+
+    <!-- LUCE E GAS -->
+    <div id="tab-luceg" class="offers-grid hidden">
+
+      <div class="offer-card fastweb-card">
+        <span class="offer-badge badge-fastweb">⚡ Fastweb Energia</span>
+        <h3>Fastweb Luce Flat</h3>
+        <ul class="features-list">
+          <li><span class="dot"></span>Prezzo a canone fisso, tutto incluso</li>
+          <li><span class="dot"></span>Offerta innovativa a partire da 30€/mese</li>
+          <li><span class="dot"></span>Nessuna sorpresa in bolletta</li>
+        </ul>
+        <a href="https://wa.me/393773698410?text=Ciao,%20voglio%20attivare%20Fastweb%20Luce%20Flat" class="btn-offer fastweb" target="_blank" rel="noopener">Attiva Fastweb Luce Flat →</a>
+      </div>
+
+      <div class="offer-card fastweb-card">
+        <span class="offer-badge badge-fastweb">⚡ Fastweb Energia</span>
+        <h3>Fastweb Gas</h3>
+        <ul class="features-list">
+          <li><span class="dot"></span>Offerta innovativa a partire da 0,10€/smc</li>
+          <li><span class="dot"></span>Corrispettivo mensile di 4€/mese</li>
+        </ul>
+        <a href="https://wa.me/393773698410?text=Ciao,%20voglio%20attivare%20Fastweb%20Gas" class="btn-offer fastweb" target="_blank" rel="noopener">Attiva Fastweb Gas →</a>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- RECENSIONI -->
+<section id="recensioni">
+  <div style="max-width:640px;margin:0 auto;">
+    <span class="section-label">Recensioni</span>
+    <h2 class="section-title">Cosa dicono i clienti</h2>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Attivazione veloce e assistenza perfetta. Ho fatto tutto da WhatsApp in meno di un'ora."</p>
+        <span class="review-author">— Cliente soddisfatto</span>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Mi ha aiutato anche dopo l'installazione quando avevo problemi con il modem. Disponibile sempre."</p>
+        <span class="review-author">— Cliente soddisfatto</span>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Finalmente qualcuno che risponde subito e ti spiega tutto senza complicazioni."</p>
+        <span class="review-author">— Cliente soddisfatto</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FAQ -->
+<section id="faq">
+  <div style="max-width:640px;margin:0 auto;">
+    <span class="section-label">Domande frequenti</span>
+    <h2 class="section-title">FAQ</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Quanto tempo serve per l'attivazione?
+          <span class="arrow">+</span>
+        </button>
+        <div class="faq-a">Dipende dalla zona e dall'operatore. Solitamente bastano pochi giorni lavorativi dalla firma del contratto.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          La verifica copertura è gratuita?
+          <span class="arrow">+</span>
+        </button>
+        <div class="faq-a">Sì, completamente gratuita. Anche la consulenza è senza costi aggiuntivi.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Posso mantenere il mio numero?
+          <span class="arrow">+</span>
+        </button>
+        <div class="faq-a">Nella maggior parte dei casi sì, la portabilità del numero è inclusa. Ti confermo durante la consulenza.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Qual è la differenza tra Fastweb e Vodafone?
+          <span class="arrow">+</span>
+        </button>
+        <div class="faq-a">Dipende dalla copertura nella tua zona e dalle tue esigenze. Te lo spiego in base alla tua situazione specifica — scrivimi su WhatsApp.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Quanto tempo passa per entrare in fornitura con Fastweb Energia?
+          <span class="arrow">+</span>
+        </button>
+        <div class="faq-a">45 giorni per la luce, 20 giorni per il gas.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          C'è qualche tipo di vincolo?
+          <span class="arrow">+</span>
+        </button>
+        <div class="faq-a">Tutte le offerte di Fastweb e Vodafone sono senza vincoli e senza costi nascosti.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CTA FINALE -->
+<section id="contatti" style="padding:60px 20px;">
+  <div class="cta-section" style="padding:0;">
+    <div class="cta-box">
+      <h2>Vuoi verificare la copertura?</h2>
+      <p>Scrivimi direttamente su WhatsApp e ti aiuto gratuitamente a scegliere l'offerta migliore per te.</p>
+      <a href="https://wa.me/393773698410" class="btn-wa-big" target="_blank" rel="noopener">
+        <svg width="22" height="22"><use href="#wa-icon"/></svg>
+        Contattami ora
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Corner Katanè Fastweb</div>
+  <div class="footer-info">
+    <a href="tel:3773698410">📞 3773698410</a><br>
+    <a href="mailto:cornerkatanefastweb@gmail.com">✉️ cornerkatanefastweb@gmail.com</a>
+  </div>
+  <div class="footer-disclaimer">
+    Sito di consulenza commerciale indipendente. Non è un sito ufficiale Fastweb o Vodafone.<br>
+    Le offerte possono variare in base alla copertura e al periodo.
+  </div>
+</footer>
+
+<!-- FLOATING WA -->
+<a href="https://wa.me/393773698410" class="wa-float" target="_blank" rel="noopener" title="Scrivimi su WhatsApp">
+  <svg width="28" height="28"><use href="#wa-icon"/></svg>
+</a>
+
+<script>
+  function toggleMenu() {
+    const btn = document.getElementById('hamburger');
+    const nav = document.getElementById('dropdown-nav');
+    btn.classList.toggle('open');
+    nav.classList.toggle('open');
+  }
+  function closeMenu() {
+    document.getElementById('hamburger').classList.remove('open');
+    document.getElementById('dropdown-nav').classList.remove('open');
+  }
+
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  const TABS = ['casa','business','mobile','mobilebiz','luceg'];
+  function showTab(tab) {
+    TABS.forEach(t => {
+      const el = document.getElementById('tab-' + t);
+      if (el) el.classList.toggle('hidden', t !== tab);
+    });
+    document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+      btn.classList.toggle('active', TABS[i] === tab);
+    });
+  }
+
+
+</script>
+</body>
+</html>
