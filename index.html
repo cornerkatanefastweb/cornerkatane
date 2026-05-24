@@ -485,6 +485,7 @@
       <button class="tab-btn" onclick="showTab('mobile')">📱 Mobile</button>
       <button class="tab-btn" onclick="showTab('mobilebiz')">📱 Mobile Business</button>
       <button class="tab-btn" onclick="showTab('luceg')">⚡ Luce &amp; Gas</button>
+      <button class="tab-btn" onclick="showTab('lucegbiz')">⚡ Energia Business</button>
     </div>
 
     <!-- CASA -->
@@ -734,6 +735,33 @@
 
     </div>
 
+    <!-- LUCE E GAS BUSINESS -->
+    <div id="tab-lucegbiz" class="offers-grid hidden">
+
+      <div class="offer-card fastweb-card">
+        <span class="offer-badge badge-fastweb">⚡ Fastweb Energia Business</span>
+        <h3>Fastweb Luce Business</h3>
+        <ul class="features-list">
+          <li><span class="dot"></span>Offerta innovativa per il tuo business</li>
+          <li><span class="dot"></span>Fino a 30kW di potenza</li>
+          <li><span class="dot"></span>Corrispettivo mensile di 10€/mese</li>
+        </ul>
+        <a href="https://wa.me/393773698410?text=Ciao,%20voglio%20attivare%20Fastweb%20Luce%20Business" class="btn-offer fastweb" target="_blank" rel="noopener">Attiva Fastweb Luce Business →</a>
+      </div>
+
+      <div class="offer-card fastweb-card">
+        <span class="offer-badge badge-fastweb">⚡ Fastweb Energia Business</span>
+        <h3>Fastweb Gas Business</h3>
+        <ul class="features-list">
+          <li><span class="dot"></span>Offerta innovativa per il tuo business</li>
+          <li><span class="dot"></span>Fino a 200.000 smc/anno</li>
+          <li><span class="dot"></span>Corrispettivo mensile di 10€/mese</li>
+        </ul>
+        <a href="https://wa.me/393773698410?text=Ciao,%20voglio%20attivare%20Fastweb%20Gas%20Business" class="btn-offer fastweb" target="_blank" rel="noopener">Attiva Fastweb Gas Business →</a>
+      </div>
+
+    </div>
+
   </div>
 </section>
 
@@ -871,7 +899,7 @@
     if (!isOpen) item.classList.add('open');
   }
 
-  const TABS = ['casa','business','mobile','mobilebiz','luceg'];
+  const TABS = ['casa','business','mobile','mobilebiz','luceg','lucegbiz'];
   function showTab(tab) {
     TABS.forEach(t => {
       const el = document.getElementById('tab-' + t);
